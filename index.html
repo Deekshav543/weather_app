@@ -4,12 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🌤️ Weather App</h1>
+            <h1>
+                <span class="logo-icon">☼</span>
+                Weather Glass
+            </h1>
             <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
                 <span class="toggle-icon">🌙</span>
             </button>
@@ -58,16 +64,25 @@
                 </div>
                 <div class="weather-details">
                     <div class="detail-item">
-                        <span class="detail-label">Feels Like</span>
-                        <span class="detail-value" id="feelsLike">-</span>
+                        <span class="detail-icon">🌡️</span>
+                        <div class="detail-content">
+                            <span class="detail-label">Feels Like</span>
+                            <span class="detail-value" id="feelsLike">-</span>
+                        </div>
                     </div>
                     <div class="detail-item">
-                        <span class="detail-label">Humidity</span>
-                        <span class="detail-value" id="humidity">-</span>
+                        <span class="detail-icon">💧</span>
+                        <div class="detail-content">
+                            <span class="detail-label">Humidity</span>
+                            <span class="detail-value" id="humidity">-</span>
+                        </div>
                     </div>
                     <div class="detail-item">
-                        <span class="detail-label">Wind Speed</span>
-                        <span class="detail-value" id="windSpeed">-</span>
+                        <span class="detail-icon">🌬️</span>
+                        <div class="detail-content">
+                            <span class="detail-label">Wind Speed</span>
+                            <span class="detail-value" id="windSpeed">-</span>
+                        </div>
                     </div>
                 </div>
             </div>
