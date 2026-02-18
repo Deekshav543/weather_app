@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Weather App</h1>
+            <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
+                <span class="toggle-icon">🌙</span>
+            </button>
+        </header>
+
+        <div class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="locationInput" 
+                    placeholder="Enter city or location..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="current">Current Weather</button>
+            <button class="tab-btn" data-tab="historical">Historical Weather</button>
+            <button class="tab-btn" data-tab="marine">Marine Weather</button>
+        </div>
+
+        <div id="loadingSpinner" class="loading-spinner hidden">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <div id="errorMessage" class="error-message hidden"></div>
+
+        <!-- Current Weather Section -->
+        <div id="currentWeather" class="weather-section active">
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h2 id="currentLocation">-</h2>
+                    <div class="weather-icon-container">
+                        <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon">
+                    </div>
+                </div>
+                <div class="weather-main">
+                    <div class="temperature">
+                        <span id="currentTemp">-</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="condition" id="currentCondition">-</div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Feels Like</span>
+                        <span class="detail-value" id="feelsLike">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value" id="humidity">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Wind Speed</span>
+                        <span class="detail-value" id="windSpeed">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historical Weather Section -->
+        <div id="historicalWeather" class="weather-section">
+            <div class="date-picker-container">
+                <label for="historicalDate">Select Date:</label>
+                <input type="date" id="historicalDate" max="">
+                <button id="fetchHistoricalBtn" class="fetch-btn">Get Historical Data</button>
+            </div>
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h2 id="historicalLocation">-</h2>
+                    <div class="date-display" id="historicalDateDisplay">-</div>
+                </div>
+                <div class="weather-main">
+                    <div class="temperature">
+                        <span id="historicalTemp">-</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="condition" id="historicalCondition">-</div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value" id="historicalHumidity">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Weather Condition</span>
+                        <span class="detail-value" id="historicalWeatherDesc">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marine Weather Section -->
+        <div id="marineWeather" class="weather-section">
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h2 id="marineLocation">-</h2>
+                    <div class="marine-badge">🌊 Marine</div>
+                </div>
+                <div class="weather-details marine-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Wave Height</span>
+                        <span class="detail-value" id="waveHeight">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Water Temperature</span>
+                        <span class="detail-value" id="waterTemp">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Wind Speed</span>
+                        <span class="detail-value" id="marineWindSpeed">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Visibility</span>
+                        <span class="detail-value" id="visibility">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
